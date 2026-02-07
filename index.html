@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Arushi Ji | From Manish Pandey</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Georgia', serif; }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff4d6d, #ff8fa3, #ffccd5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Falling Petals Animation */
+        .petal {
+            position: absolute;
+            background: #c9184a;
+            border-radius: 150% 0 150% 0;
+            opacity: 0.7;
+            animation: fall linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .postcard {
+            position: relative;
+            width: 90%;
+            max-width: 350px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 35px 25px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            text-align: center;
+            z-index: 10;
+            border: 4px double #ff4d6d;
+        }
+
+        .top-line {
+            width: 50px;
+            height: 4px;
+            background: #c9184a;
+            margin: 0 auto 20px;
+            border-radius: 2px;
+        }
+
+        h1 {
+            color: #800f2f;
+            font-size: 26px;
+            font-style: italic;
+            margin-bottom: 10px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        .date-tag {
+            display: inline-block;
+            background: #ff4d6d;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .main-msg {
+            color: #590d22;
+            font-size: 17px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .sign {
+            text-align: right;
+            font-weight: bold;
+            color: #c9184a;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .from-name {
+            font-size: 19px;
+            color: #800f2f;
+            display: block;
+            margin-top: 5px;
+            font-style: italic;
+            font-family: 'Brush Script MT', cursive;
+        }
+
+        .rose-icon {
+            font-size: 50px;
+            margin-top: 15px;
+            display: block;
+        }
+
+        footer {
+            position: absolute;
+            bottom: 20px;
+            color: white;
+            font-size: 11px;
+            letter-spacing: 2px;
+            font-weight: bold;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="postcard">
+        <div class="top-line"></div>
+        <div class="date-tag" id="date">FEBRUARY 7, 2026</div>
+        <h1 id="title">Happy Rose Day, Aru! 🌹</h1>
+        
+        <div class="main-msg" id="msg">
+            Virtual rose aapke liye... <br>
+            Aur real wala tab dunga jab aap bolo Arushi Ji! ✨
+        </div>
+
+        <div class="sign">
+            Radhe Radhe,<br>
+            To: Arushi Ji ✨<br>
+            <span class="from-name">From: Manish Pandey</span>
+        </div>
+
+        <span class="rose-icon" id="icon">🌹</span>
+    </div>
+
+    <footer>VALENTINE'S WEEK SPECIAL</footer>
+
+    <script>
+        // Create 15 animated falling petals
+        const colors = ['#ff4d6d', '#ff758f', '#c9184a', '#ffb3c1'];
+        for (let i = 0; i < 15; i++) {
+            let petal = document.createElement('div');
+            petal.className = 'petal';
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.width = Math.random() * 15 + 10 + 'px';
+            petal.style.height = Math.random() * 15 + 15 + 'px';
+            petal.style.background = colors[Math.floor(Math.random() * colors.length)];
+            petal.style.animationDuration = Math.random() * 3 + 5 + 's';
+            petal.style.animationDelay = Math.random() * 5 + 's';
+            document.body.appendChild(petal);
+        }
+
+        // Logic for different days of the week
+        const day = new Date().getDate();
+        const month = new Date().getMonth();
+
+        const wishes = {
+            7: ["Happy Rose Day, Aru! 🌹", "Virtual rose aapke liye... aur real wala tab dunga jab aap bolo Arushi Ji! ✨", "🌹"],
+            8: ["Happy Propose Day, Aru! 💍", "Dosti to hai hi, par aaj dil ki baat... hamesha saath rehna Arushi Ji! ❤️", "💍"],
+            9: ["Happy Chocolate Day, Aru! 🍫", "Dairy Milk Silk ki mithaas aapke liye... Enjoy Arushi Ji! 😋", "🍫"],
+            10: ["Happy Teddy Day, Aru! 🧸", "Sabse cute teddy to aap hi ho... hamesha aise hi smile karna Arushi Ji! 😊", "🧸"],
+            11: ["Happy Promise Day, Aru! 🤝", "Promise hai Arushi Ji, hamesha best friend banke saath nibhaunga. ❤️", "🤝"],
+            12: ["Happy Hug Day, Aru! 🤗", "Door hain to kya hua, ye virtual hug Arushi ji ke liye! 🤗", "🤗"],
+            13: ["Happy Kiss Day, Aru! 😘", "Dher saara pyar aur blessings aapke liye hamesha, Aru. ✨", "😘"],
+            14: ["Happy Valentine's Day! ❤️", "You are my special one, Arushi. Ye din aapke liye bahut khaas ho! ❤️", "💝"]
+        };
+
+        // Update content if within Feb 7-14
+        if (month === 1 && wishes[day]) {
+            document.getElementById('title').innerText = wishes[day][0];
+            document.getElementById('msg').innerHTML = wishes[day][1];
+            document.getElementById('icon').innerText = wishes[day][2];
+            document.getElementById('date').innerText = `FEBRUARY ${day}, 2026`;
+        }
+    </script>
+</body>
+</html>
