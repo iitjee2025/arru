@@ -1,186 +1,416 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>For Arushi Ji | From Manish Pandey</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Georgia', serif; }
-
-        body {
-            min-height: 100vh;
-            background: linear-gradient(135deg, #ff4d6d, #ff8fa3, #ffccd5);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
-
-        /* Falling Petals Animation */
-        .petal {
-            position: absolute;
-            background: #c9184a;
-            border-radius: 150% 0 150% 0;
-            opacity: 0.7;
-            animation: fall linear infinite;
-            z-index: 1;
-        }
-
-        @keyframes fall {
-            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
-            10% { opacity: 1; }
-            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
-        }
-
-        .postcard {
-            position: relative;
-            width: 90%;
-            max-width: 350px;
-            background: rgba(255, 255, 255, 0.95);
-            padding: 35px 25px;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
-            text-align: center;
-            z-index: 10;
-            border: 4px double #ff4d6d;
-        }
-
-        .top-line {
-            width: 50px;
-            height: 4px;
-            background: #c9184a;
-            margin: 0 auto 20px;
-            border-radius: 2px;
-        }
-
-        h1 {
-            color: #800f2f;
-            font-size: 26px;
-            font-style: italic;
-            margin-bottom: 10px;
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.03); }
-            100% { transform: scale(1); }
-        }
-
-        .date-tag {
-            display: inline-block;
-            background: #ff4d6d;
-            color: white;
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: bold;
-            margin-bottom: 20px;
-            text-transform: uppercase;
-        }
-
-        .main-msg {
-            color: #590d22;
-            font-size: 17px;
-            line-height: 1.6;
-            margin-bottom: 30px;
-            font-weight: 500;
-        }
-
-        .sign {
-            text-align: right;
-            font-weight: bold;
-            color: #c9184a;
-            font-size: 16px;
-            line-height: 1.5;
-        }
-
-        .from-name {
-            font-size: 19px;
-            color: #800f2f;
-            display: block;
-            margin-top: 5px;
-            font-style: italic;
-            font-family: 'Brush Script MT', cursive;
-        }
-
-        .rose-icon {
-            font-size: 50px;
-            margin-top: 15px;
-            display: block;
-        }
-
-        footer {
-            position: absolute;
-            bottom: 20px;
-            color: white;
-            font-size: 11px;
-            letter-spacing: 2px;
-            font-weight: bold;
-            text-shadow: 1px 1px 4px rgba(0,0,0,0.2);
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hey Arushi Ji ❤️ | A Small Book Of Beautiful Memories</title>
+  <meta name="description" content="A playful cartoon-inspired friendship memory diary dedicated to Arushi Ji by Manish. Filled with smiles, crayons, and beautiful friendship moments!">
+  
+  <!-- Google Fonts for Hand-Drawn & Cartoon Feeling -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Gaegu:wght@400;700&family=Patrick+Hand&family=Coming+Soon&family=Comic+Neue:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="sketchbook-body">
+  
+  <!-- Top Sticker Navigation Bar -->
+  <nav class="cartoon-nav" id="navbar">
+    <div class="brand-badge">
+      <span class="star-icon">⭐</span> Manish ❤️ Arushi Ji <span class="star-icon">⭐</span>
+    </div>
+    <div class="nav-links">
+      <a href="#timeline" class="nav-btn">Journey 🚂</a>
+      <a href="#gallery" class="nav-btn">Cards 🎨</a>
+      <a href="#book-section" class="nav-btn">Diary 📖</a>
+      <a href="#message" class="nav-btn">Note 💌</a>
+      <button id="music-toggle" class="sticker-btn music-btn" aria-label="Toggle cartoon tune">
+        <span class="music-icon">🎶</span> <span class="music-text">Happy Tune: Off</span>
+      </button>
+    </div>
+  </nav>
 
-    <div class="postcard">
-        <div class="top-line"></div>
-        <div class="date-tag" id="date">FEBRUARY 7, 2026</div>
-        <h1 id="title">Happy Rose Day, Aru! 🌹</h1>
-        
-        <div class="main-msg" id="msg">
-            Virtual rose aapke liye... <br>
-            Aur real wala tab dunga jab aap bolo Arushi Ji! ✨
+  <!-- 1. Welcome Screen Section -->
+  <section id="welcome" class="section welcome-section">
+    <canvas id="doodles-canvas"></canvas>
+    
+    <!-- Floating Decorative Cartoon Stickers -->
+    <div class="floating-doodle sun-doodle">☀️</div>
+    <div class="floating-doodle cloud-left">☁️</div>
+    <div class="floating-doodle cloud-right">☁️</div>
+    <div class="floating-doodle rainbow-doodle">🌈</div>
+    <div class="floating-doodle flower-1">🌻</div>
+    <div class="floating-doodle flower-2">🌸</div>
+    <div class="floating-doodle sparkle-left">✨</div>
+    <div class="floating-doodle sparkle-right">💖</div>
+
+    <div class="welcome-card cartoon-panel fade-in-element">
+      <div class="tape-piece top-center"></div>
+      
+      <div class="chibi-illustrations">
+        <div class="chibi-character boy">
+          <div class="chibi-head">😊</div>
+          <span class="chibi-name">Manish</span>
         </div>
-
-        <div class="sign">
-            Radhe Radhe,<br>
-            To: Arushi Ji ✨<br>
-            <span class="from-name">From: Manish Pandey</span>
+        <div class="connection-hearts">
+          <span class="bounce-heart h1">❤️</span>
+          <span class="bounce-heart h2">⭐</span>
+          <span class="bounce-heart h3">💛</span>
         </div>
+        <div class="chibi-character girl">
+          <div class="chibi-head">😄</div>
+          <span class="chibi-name">Arushi Ji</span>
+        </div>
+      </div>
 
-        <span class="rose-icon" id="icon">🌹</span>
+      <h1 class="welcome-title">Hey Arushi Ji <span class="heart-pulse">❤️</span></h1>
+      <h2 class="welcome-subtitle">A Small Book Of Beautiful Memories</h2>
+      <p class="welcome-desc">Welcome to our colorful friendship sketchbook! Every memory here is like a fun cartoon episode filled with laughter, kind words, and special smiles.</p>
+      
+      <button id="open-book-btn" class="sticker-btn action-btn">
+        <span>Open Our Memory Book ✨</span>
+      </button>
+    </div>
+    
+    <div class="scroll-fun-indicator">
+      <span>Scroll down for smiles!</span>
+      <div class="arrow-bounce">⬇️</div>
+    </div>
+  </section>
+
+  <!-- 2. Our Journey Timeline -->
+  <section id="timeline" class="section timeline-section">
+    <div class="section-header fade-in-element">
+      <div class="badge-tag">Our Story Strip 🎬</div>
+      <h2 class="section-title">Our Friendship Journey</h2>
+      <p class="section-subtitle">How a simple hello blossomed into an extraordinary array of favorite memories!</p>
     </div>
 
-    <footer>VALENTINE'S WEEK SPECIAL</footer>
+    <div class="comic-timeline">
+      <div class="timeline-trail"></div>
 
-    <script>
-        // Create 15 animated falling petals
-        const colors = ['#ff4d6d', '#ff758f', '#c9184a', '#ffb3c1'];
-        for (let i = 0; i < 15; i++) {
-            let petal = document.createElement('div');
-            petal.className = 'petal';
-            petal.style.left = Math.random() * 100 + 'vw';
-            petal.style.width = Math.random() * 15 + 10 + 'px';
-            petal.style.height = Math.random() * 15 + 15 + 'px';
-            petal.style.background = colors[Math.floor(Math.random() * colors.length)];
-            petal.style.animationDuration = Math.random() * 3 + 5 + 's';
-            petal.style.animationDelay = Math.random() * 5 + 's';
-            document.body.appendChild(petal);
-        }
+      <!-- Milestone 1: First Conversation -->
+      <div class="comic-card panel-yellow fade-on-scroll left-card">
+        <div class="tape-piece tape-blue"></div>
+        <div class="panel-header">
+          <span class="panel-icon">💬</span>
+          <span class="panel-date">24 April 2025</span>
+        </div>
+        <h3 class="panel-title">First Conversation</h3>
+        <p class="panel-desc">"The day we talked for the very first time. A simple conversation that became the beginning of a beautiful journey."</p>
+        <div class="sticker-footer">🎈 Best Start Ever!</div>
+      </div>
 
-        // Logic for different days of the week
-        const day = new Date().getDate();
-        const month = new Date().getMonth();
+      <!-- Milestone 2: First Voice Call -->
+      <div class="comic-card panel-blue fade-on-scroll right-card">
+        <div class="tape-piece tape-yellow"></div>
+        <div class="panel-header">
+          <span class="panel-icon">📞</span>
+          <span class="panel-date">July 2025</span>
+        </div>
+        <h3 class="panel-title">First Voice Call</h3>
+        <p class="panel-desc">"The first time we heard each other's voices. A small call that made our connection feel more genuine."</p>
+        <div class="sticker-footer">🎵 Pure Vibes!</div>
+      </div>
 
-        const wishes = {
-            7: ["Happy Rose Day, Aru! 🌹", "Virtual rose aapke liye... aur real wala tab dunga jab aap bolo Arushi Ji! ✨", "🌹"],
-            8: ["Happy Propose Day, Aru! 💍", "Dosti to hai hi, par aaj dil ki baat... hamesha saath rehna Arushi Ji! ❤️", "💍"],
-            9: ["Happy Chocolate Day, Aru! 🍫", "Dairy Milk Silk ki mithaas aapke liye... Enjoy Arushi Ji! 😋", "🍫"],
-            10: ["Happy Teddy Day, Aru! 🧸", "Sabse cute teddy to aap hi ho... hamesha aise hi smile karna Arushi Ji! 😊", "🧸"],
-            11: ["Happy Promise Day, Aru! 🤝", "Promise hai Arushi Ji, hamesha best friend banke saath nibhaunga. ❤️", "🤝"],
-            12: ["Happy Hug Day, Aru! 🤗", "Door hain to kya hua, ye virtual hug Arushi ji ke liye! 🤗", "🤗"],
-            13: ["Happy Kiss Day, Aru! 😘", "Dher saara pyar aur blessings aapke liye hamesha, Aru. ✨", "😘"],
-            14: ["Happy Valentine's Day! ❤️", "You are my special one, Arushi. Ye din aapke liye bahut khaas ho! ❤️", "💝"]
-        };
+      <!-- Milestone 3: First Video Call -->
+      <div class="comic-card panel-pink fade-on-scroll left-card">
+        <div class="tape-piece tape-green"></div>
+        <div class="panel-header">
+          <span class="panel-icon">📹</span>
+          <span class="panel-date">20 July 2025</span>
+        </div>
+        <h3 class="panel-title">First Video Call</h3>
+        <p class="panel-desc">"The first time we saw each other on a video call. A special moment that made conversations feel more real."</p>
+        <div class="mini-screen-badge">
+          <span>🎥 Smiling Across Screens ✨</span>
+        </div>
+      </div>
 
-        // Update content if within Feb 7-14
-        if (month === 1 && wishes[day]) {
-            document.getElementById('title').innerText = wishes[day][0];
-            document.getElementById('msg').innerHTML = wishes[day][1];
-            document.getElementById('icon').innerText = wishes[day][2];
-            document.getElementById('date').innerText = `FEBRUARY ${day}, 2026`;
-        }
-    </script>
+      <!-- Milestone 4: First Meeting -->
+      <div class="comic-card panel-green fade-on-scroll right-card">
+        <div class="tape-piece tape-orange"></div>
+        <div class="panel-header">
+          <span class="panel-icon">🤝</span>
+          <span class="panel-date">02 July 2026</span>
+        </div>
+        <h3 class="panel-title">First Meeting</h3>
+        <p class="panel-desc">"The day we finally met in person. A memory that will always be special."</p>
+        <div class="sticker-footer">🌟 Absolute Magic!</div>
+      </div>
+
+      <!-- Milestone 5: First Handshake -->
+      <div class="comic-card panel-orange fade-on-scroll left-card">
+        <div class="tape-piece tape-yellow"></div>
+        <div class="panel-header">
+          <span class="panel-icon">🤝✨</span>
+          <span class="panel-date">02 July 2026</span>
+        </div>
+        <h3 class="panel-title">First Handshake</h3>
+        <p class="panel-desc">"A small gesture that became one of my favorite memories."</p>
+        <div class="handshake-wave">🤝💖</div>
+      </div>
+
+      <!-- Milestone 6: First Chocolates Received -->
+      <div class="comic-card panel-choco fade-on-scroll right-card">
+        <div class="tape-piece tape-pink"></div>
+        <div class="panel-header">
+          <span class="panel-icon">🍫</span>
+          <span class="panel-date">02 July 2026</span>
+        </div>
+        <h3 class="panel-title">First Chocolates Received From Arushi Ji</h3>
+        <p class="panel-desc">"A sweet surprise that became a beautiful memory."</p>
+        <div class="bouncing-chocolate" title="Sweet & Delicious!">
+          <div class="choco-bar">🍫</div>
+          <span class="choco-sparkle">✨ So Sweet! ✨</span>
+        </div>
+      </div>
+
+      <!-- Milestone 7: Second Meeting -->
+      <div class="comic-card panel-peach fade-on-scroll left-card">
+        <div class="tape-piece tape-blue"></div>
+        <div class="panel-header">
+          <span class="panel-icon">🌸</span>
+          <span class="panel-date">08 July 2026</span>
+        </div>
+        <h3 class="panel-title">Second Meeting</h3>
+        <p class="panel-desc">"Another beautiful day, more conversations, more smiles, and another memory added."</p>
+        <div class="sticker-footer">😊 Endless Happiness!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Memory Cards (Gallery) -->
+  <section id="gallery" class="section gallery-section">
+    <div class="section-header fade-in-element">
+      <div class="badge-tag">Sketchbook Gallery 🎨</div>
+      <h2 class="section-title">Cute Memory Panels</h2>
+      <p class="section-subtitle">Cartoon illustrations representing our milestones, ready to hold your favorite real photographs in the future!</p>
+    </div>
+
+    <div class="gallery-grid">
+      <!-- Frame 1 -->
+      <div class="sketch-frame fade-on-scroll tilt-item" id="gallery-1">
+        <div class="tape-piece tape-corner-left"></div>
+        <div class="tape-piece tape-corner-right"></div>
+        
+        <div class="photo-area">
+          <!-- INSTRUCTIONS TO ADD REAL PHOTO:
+               Uncomment the line below and replace src with your photo file path!
+               <img src="photo-1.jpg" class="real-photo-drop" alt="First Chat">
+          -->
+          <div class="illustration-art bg-chat">
+            <div class="art-icon bounce-hover">💬💭</div>
+            <div class="art-tag">Hello! Hi! ✨</div>
+          </div>
+          <span class="add-photo-badge">📷 Photo Placeholder</span>
+        </div>
+        
+        <div class="frame-label">
+          <h4>First Chat 💬</h4>
+          <span>Where it all began!</span>
+        </div>
+      </div>
+
+      <!-- Frame 2 -->
+      <div class="sketch-frame fade-on-scroll tilt-item" id="gallery-2">
+        <div class="tape-piece tape-green"></div>
+        <div class="photo-area">
+          <!-- <img src="photo-2.jpg" class="real-photo-drop" alt="First Call"> -->
+          <div class="illustration-art bg-call">
+            <div class="art-icon bounce-hover">📞🎶</div>
+            <div class="art-tag">Warm Voices 🌟</div>
+          </div>
+          <span class="add-photo-badge">📷 Photo Placeholder</span>
+        </div>
+        <div class="frame-label">
+          <h4>First Call 📞</h4>
+          <span>Genuine connection!</span>
+        </div>
+      </div>
+
+      <!-- Frame 3 -->
+      <div class="sketch-frame fade-on-scroll tilt-item" id="gallery-3">
+        <div class="tape-piece tape-pink"></div>
+        <div class="photo-area">
+          <!-- <img src="photo-3.jpg" class="real-photo-drop" alt="First Meeting"> -->
+          <div class="illustration-art bg-meeting">
+            <div class="art-icon bounce-hover">🤝🌈</div>
+            <div class="art-tag">Best Day Ever! ⭐</div>
+          </div>
+          <span class="add-photo-badge">📷 Photo Placeholder</span>
+        </div>
+        <div class="frame-label">
+          <h4>First Meeting 🤝</h4>
+          <span>Smiles in real life!</span>
+        </div>
+      </div>
+
+      <!-- Frame 4 -->
+      <div class="sketch-frame fade-on-scroll tilt-item" id="gallery-4">
+        <div class="tape-piece tape-yellow"></div>
+        <div class="photo-area">
+          <!-- <img src="photo-4.jpg" class="real-photo-drop" alt="Sweet Surprise"> -->
+          <div class="illustration-art bg-choco">
+            <div class="art-icon bounce-hover">🍫🍬</div>
+            <div class="art-tag">Delicious Memory 💖</div>
+          </div>
+          <span class="add-photo-badge">📷 Photo Placeholder</span>
+        </div>
+        <div class="frame-label">
+          <h4>Sweet Surprise 🍫</h4>
+          <span>Chocolates & Joy!</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Interactive Memory Book Section -->
+  <section id="book-section" class="section book-section">
+    <div class="section-header fade-in-element">
+      <div class="badge-tag">Animated Story Book 📖</div>
+      <h2 class="section-title">Our Animated Diary</h2>
+      <p class="section-subtitle">Click the sticker button below to flip open our animated memory sketchbook!</p>
+    </div>
+
+    <div class="book-container fade-in-element">
+      <div class="spiral-binding">
+        <div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div>
+        <div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div>
+      </div>
+
+      <!-- Closed Cover -->
+      <div class="book-cover" id="book-cover">
+        <div class="cover-sticker s1">⭐</div>
+        <div class="cover-sticker s2">🌸</div>
+        <div class="cover-sticker s3">💖</div>
+        <div class="cover-sticker s4">🖍️</div>
+        
+        <div class="cover-label-box">
+          <span class="sub-label">Friendship Diary of</span>
+          <h3>Manish & Arushi Ji</h3>
+          <span class="vol-label">Vol. 1 • Special Memories</span>
+        </div>
+
+        <div class="cover-cta">
+          <button id="read-memories-btn" class="sticker-btn book-action-btn">
+            <span>Read Memories ❤️</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Opened Pages (Hidden initially) -->
+      <div class="book-pages" id="book-pages">
+        <!-- Left Page -->
+        <div class="page page-left">
+          <div class="page-doodle">✏️ ✨</div>
+          <h4 class="page-title">A Special Friendship</h4>
+          <div class="polaroid-mini">
+            <div class="mini-art">🚆🌻💛</div>
+            <span>Best Companionship!</span>
+          </div>
+          <p class="page-note">Every good friendship has moments that make life brighter. Having someone so kind and wonderful to share conversations with turns everyday routine into a fun adventure!</p>
+        </div>
+
+        <!-- Right Page -->
+        <div class="page page-right">
+          <div class="page-header-line">
+            <span>📅 Diary Notes</span>
+            <span>⭐ Happy Vibe</span>
+          </div>
+          <div id="typed-diary-text" class="typed-content"></div>
+          <span class="typing-cursor" id="book-cursor">|</span>
+          
+          <div class="page-stickers">
+            <span class="sticker-chip">😊 Smiles</span>
+            <span class="sticker-chip">🍫 Sweet</span>
+            <span class="sticker-chip">💬 Endless Chats</span>
+          </div>
+
+          <div class="page-actions">
+            <button id="replay-typing-btn" class="sticker-btn small-btn">Replay ↺</button>
+            <button id="close-book-btn" class="sticker-btn small-btn close-btn">Close Book ✖</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Friendly Message Section -->
+  <section id="message" class="section message-section">
+    <div class="section-header fade-in-element">
+      <div class="badge-tag">Heartfelt Words 💌</div>
+      <h2 class="section-title">A Friendly Message</h2>
+      <p class="section-subtitle">A simple handwritten appreciation note from a lucky friend!</p>
+    </div>
+
+    <div class="notice-board fade-in-element">
+      <div class="ripped-note tilt-item">
+        <div class="thumbtack">📌</div>
+        <div class="note-content">
+          <p class="greeting">Dear Arushi Ji ❤️</p>
+          
+          <p class="body-text">
+            Some people make normal days feel special.
+          </p>
+          <p class="body-text">
+            From a small conversation to beautiful memories,<br>
+            this journey has many moments that will always bring a smile.
+          </p>
+          <p class="body-text">
+            Thank you for being a wonderful part of my life.
+          </p>
+          
+          <div class="signature-box">
+            <span>With true warmth & friendship,</span>
+            <strong class="friend-name">Manish ✨</strong>
+          </div>
+        </div>
+        
+        <div class="note-stickers">
+          <span>🌟</span> <span>🐥</span> <span>🎈</span> <span>💖</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Final Surprise Section -->
+  <section id="surprise" class="section surprise-section">
+    <div id="fireworks-container" class="fireworks-canvas"></div>
+    
+    <div class="surprise-content fade-in-element">
+      <div class="bouncing-mascot">
+        <span class="mascot-face">🚂🌈✨</span>
+      </div>
+      
+      <h2 class="loading-title">More Memories Loading... <span class="blink-star">✨</span></h2>
+      
+      <div class="progress-bar-cartoon">
+        <div class="progress-fill">
+          <span class="progress-percent">99% Happiness!</span>
+        </div>
+      </div>
+
+      <p class="surprise-hint">👉 Click or tap anywhere around here to launch cute emoji candy fireworks! 🎇</p>
+      
+      <div class="wholesome-banner">
+        <span>Here is to countless more cheerful conversations, fun laughter, and amazing friendship memories! 🥂😊</span>
+      </div>
+    </div>
+
+    <footer class="cartoon-footer">
+      <div class="footer-box">
+        <p>"A cute cartoon memory diary created by a friend for someone special ❤️"</p>
+        <div class="dedication-footer">
+          <span>Designed with big smiles by <strong>Manish</strong> for <strong>Arushi Ji ❤️</strong></span>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- Vanilla JavaScript -->
+  <script src="script.js"></script>
 </body>
 </html>
